@@ -1,65 +1,38 @@
-/* ───────────────────────── Global Defaults ───────────────────────── */
-
 * {
   border: none;
   border-radius: 0;
-  min-height: 0;
-
-  font-family: JetBrainsMono Nerd Font, monospace;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
   font-size: 16px;
   font-weight: bold;
+  min-height: 0;
 }
-
-window#waybar {
-  background: rgba(21, 18, 27, 0);
-  color: #ffffff;
-}
-
-/* ───────────────────────── Shared Module Style ───────────────────────── */
-
-#workspaces,
-#window,
-#clock,
-#battery,
-#pulseaudio,
-#network,
-#tray,
-#custom-expand-icon,
-#bluetooth,
-#backlight,
-#custom-netusage,
-#custom-battery_alert {
-  background: #1e1e2e;
-  padding: 0 10px;
-  margin-top: 3px;
-}
-
-/* ───────────────────────── Workspaces ───────────────────────── */
 
 #workspaces {
-  margin-left: 10px;
+  background-color: #1e1e2e;
+  color: white;
+  margin: 5px 0;
+  transition: background-color 0.3s ease;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
   padding: 0 3px;
-  border-radius: 10px 0 0 10px;
+}
+
+#workspaces button.empty {
+  color: #f0e6e6;
+  opacity: 0.4;
 }
 
 #workspaces button {
-  padding: 3px;
-  margin-right: 5px;
   color: #00ff00;
+  background: transparent;
+  padding: 0 6px;
+  border-radius: 10px;
 }
 
 #workspaces button:hover {
-  background: inherit;
+  background: rgb(244, 34, 6);
   color: inherit;
-  box-shadow: none;
-  text-decoration: none;
-  opacity: 1;
-}
-
-/* Workspace states */
-
-#workspaces button.empty {
-  color: #535353;
+  opacity: 0.5;
 }
 
 #workspaces button.active {
@@ -73,33 +46,113 @@ window#waybar {
   border-radius: 10px;
 }
 
-/* ───────────────────────── Window Title ───────────────────────── */
+window#waybar {
+  background: transparent;
+  margin-top: 10px;
+  color: white;
+}
 
+/* --- General Module Styles --- */
+#cpu,
+#memory,
+#temperature,
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#custom-arch,
+#custom-netusage,
+#clock,
+#tray,
+#custom-expand-icon,
+#custom-battery_alert {
+  background: #1e1e2e;
+  padding: 0 10px;
+  margin: 5px 0;
+  transition: background-color 0.3s ease;
+}
+
+#cpu,
+#memory,
+#temperature {
+  padding: 0 6px;
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-arch:hover,
+#custom-netusage:hover,
+#custom-expand-icon:hover {
+  background-color: #456053;
+}
+
+/* --- Specific Module Styles & Overrides --- */
 #window {
-  border-radius: 0 10px 10px 0;
+  margin: 5px 0;
+  background: #1e1e2e;
+  padding: 0 10px;
+  border-radius: 16px;
+  margin-left: 10px;
   color: rgb(170, 131, 209);
 }
 
-/* ───────────────────────── Clock ───────────────────────── */
+window#waybar.empty #window {
+  background: transparent;
+  padding: 0;
+  margin-left: 0;
+}
+
+#custom-expand-icon {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  margin-left: 10px;
+  padding-left: 10px;
+}
+
+#battery {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  padding-right: 10px;
+}
+
+#cpu {
+  color: #4edd0c;
+}
+
+#memory {
+  color: #9edde6;
+}
+#custom-expand-icon,
+#temperature {
+  color: #dca40c;
+}
+
+#custom-arch {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  color: #f740c6;
+}
 
 #clock {
   color: #f154b8;
-  border-radius: 10px;
+  border-radius: 16px;
+  margin-right: 10px;
+  padding-right: 10px;
 }
 
-/* ───────────────────────── Network ───────────────────────── */
+#clock:hover {
+  background: #1e1e2e;
+  color: #ffffff;
+}
 
 #network {
   color: #ac6dcd;
 }
-
-/* ───────────────────────── Tray & Expand ───────────────────────── */
-
-#custom-expand-icon {
-  border-radius: 10px 0 0 10px;
-}
-
-/* ───────────────────────── Audio ───────────────────────── */
 
 #pulseaudio {
   color: #f660f1;
@@ -109,20 +162,59 @@ window#waybar {
   color: #a6adc8;
 }
 
-/* ───────────────────────── Battery ───────────────────────── */
-
-#battery {
-  color: #dd4b0c;
-  margin-right: 10px;
-  border-radius: 0 10px 10px 0;
+/* --- Module States --- */
+#network.disconnected,
+#bluetooth.disabled,
+#pulseaudio.muted {
+  color: #ff0000;
 }
 
-/* ───────────────────────── Custom Modules ───────────────────────── */
+#battery.warning:not(.charging) {
+  color: yellow;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: greenyellow;
+}
+
+@keyframes blink {
+  to {
+    background-color: red;
+    color: white;
+  }
+}
+
+#battery.critical:not(.charging) {
+  color: rgb(165, 37, 37);
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* --- Tooltip --- */
+tooltip {
+  background-color: black;
+  border: 2px solid rgb(211, 47, 159);
+  border-radius: 16px;
+  padding: 8px 12px;
+}
+
+tooltip label {
+  color: white;
+}
+
+#custom-expand-icon {
+  border-radius: 10px 0 0 10px;
+}
 
 #custom-netusage {
   color: #fae208;
 }
 
 #custom-battery_alert {
+  background-color: #11111b;
   color: #00ff00;
 }
