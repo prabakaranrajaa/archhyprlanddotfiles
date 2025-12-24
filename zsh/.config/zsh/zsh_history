@@ -6,12 +6,10 @@ sudo pacman -S bat
 sudo pacman -S lolcat
 sudo pacman -S cmatrix
 sudo pacman -S zoxide 
-y
 mat
 tmux neww "cmatrix"
 p10k configure
 pacman -Qi zsh
-type pacman
 rm -f ~/.zcompdump*
 exec zsh
 fastfeach
@@ -56,7 +54,6 @@ cmatrix -h
 cmatrix -c
 cmatrix -s
 alias
-tmux ls
 nvim ~/.config/nvim/init.lua
 cmatrix -u 10
 cmatrix
@@ -64,12 +61,10 @@ qtile cmd-obj -o cmd -f shutdown
 tobash
 top
 pcmanfm &
-cmatrix -m
 sudo pacman -S dunst
 dunst &
 nvim ~/.config/zsh/.zshrc
 Videos
-lt
 ll
 Downloads
 l
@@ -82,21 +77,16 @@ cat .bashrc
 sudo pacman -S nushell
 qutebrowser &
 infocmp tmux-256color
-ls
-spf
-ps
 notify-send "Test Notification" "This is a message from Dunst"
 notify-send "Test Notification" "This is a message from Dunstiqjfj"
 dunst
 pgrep dunst || dunst &
 killall dunst
-notify-send "Test Notification" "This is a message from Dunstiqj"
 mkdir ~/.local/bin
 ls -la ~/.local/bin
 chmod +x ~/.local/bin/notify-disk
 nano ~/.local/bin/notify-disk
 notify-disk
-echo $PATH
 sudo pacman -S python-pipx
 pipx ensurepath
 pip --version
@@ -104,11 +94,9 @@ pip3 --version
 yay -S mpd
 yay -S mpc
 sudo systemctl enable --now mpd
-ps aux | grep mpd
 ps -ef | grep mpd
 mkdir -p ~/.mpd/playlists mkdir -p ~/.cache/mpd touch ~/.cache/mpd/db
 mpd
-mpc update
 systemctl --user restart mpd systemctl --user restart pipewire
 systemctl --user status pipewire
 systemctl --user status pipewire-pulse
@@ -118,18 +106,15 @@ mpc listall
 sudo pacman -S pipewire-pulse
 systemctl --user daemon-reexec systemctl --user restart pipewire pipewire-pulse
 pactl info
-pactl set-default-sink alsa_output.pci-0000_00_1b.0.analog-stereo
 systemctl --user daemon-reexec systemctl --user restart mpd
 mkdir -p /home/karan/.mpd/playlists mkdir -p /home/karan/.cache/mpd touch /home/karan/.cache/mpd/{db,log,state,pid}
 systemctl --user daemon-reexec systemctl --user restart pipewire pipewire-pulse systemctl --user restart mpd
 mpc update mpc listall mpc play
 yay -S rmpc-git
 pactl list sink-inputs
-pactl set-default-sink alsa_output.pci-0000_00_03.0.hdmi-stereo
 systemctl --user restart mpd mpc play
 pactl set-sink-mute alsa_output.pci-0000_00_03.0.hdmi-stereo 0 pactl set-sink-volume alsa_output.pci-0000_00_03.0.hdmi-stereo 100%
 ps -ef | grep dunst
-pactl list short sinks
 sudo killall mpd
 pkill dunst && dunst &
 journalctl --user -xeu mpd.service
@@ -137,12 +122,9 @@ rm -f ~/.config/mpd/pid ~/.config/mpd/socket
 sudo pacman -S lsof
 sudo lsof -i :6600
 nano ~/.config/mpd/mpd.conf
-mpc play
 nvim ~/.config/rmpc/config.ron
-mkdir -p /home/karan/.cache/mpd
 chown -R karan:karan /home/karan/.cache/mpd
 ls -ld /home/karan/.cache/mpd
-systemctl --user restart mpd
 ls /home/karan/.cache/mpd/db
 mpc
 mpc -p 6601
@@ -164,7 +146,6 @@ mpd --no-daemon --verbose
 mkdir -p ~/.config/mpd/playlists mkdir -p ~/.cache/mpd touch ~/.cache/mpd/db
 chown -R $USER:$USER ~/.config/mpd ~/.cache/mpd
 systemctl --user start mpd
-systemctl --user status mpd
 journalctl --user -u mpd
 mpc -p 6601 update
 mpc -p 6601 listall
@@ -184,7 +165,6 @@ nvim ~/.config/picom/picom.conf
 sudo pacman -S dmenu
 nvim ~/.config/qtile/config.py
 sudo pacman -R dmenu
-rmpc
 picom --config ~/.config/picom/picom.conf &
 picom
 chmod +x ~/.config/qtile/autostart.sh
@@ -199,7 +179,6 @@ sudo nano /usr/share/themes/Dracula/gtk-3.0/gtk.css
 yay -S arc-gtk-theme
 yay -R arc-gtk-theme
 yay -R dracula-gtk-theme
-lxappearance
 sudo pacman -S vlc-plugins-all
 xinput
 xinput set-button-map 15 3 2 1
@@ -210,12 +189,10 @@ yay -S psutil
 ip a
 uname -r
 uname --help
-uname -a
 sudo pacman -S vnstat
 vnstat -d
 sudo systemctl enable vnstat sudo systemctl start vnstat
 vnstat --iflist
-vnstat -i wlan0
 sudo vnstat --help
 chmod +x ~/.config/qtile/net_usage.py
 sudo systemctl status vnstat
@@ -240,8 +217,6 @@ rofi -show
 rofi -no-config -dump-theme
 rofi-theme-selector
 vnstat
-rmpc play
-rmpc stop
 sudo pacman -S copyq
 ps aux | grep copyq
 copyq
@@ -280,7 +255,6 @@ lt .
 tree -h
 mkdir -p ./nvim/.config/
 git add .
-git status
 git commit -m "Initial commit"
 git push -u origin main
 git clone git@github.com:prabakaranrajaa/archqtiledotfiles.git
@@ -297,7 +271,6 @@ xrandr -o normal
 sudo pacman -S falkon
 sudo pacman -Suyy
 xrandr -o right
-poweroff
 fastfetch
 sudo pacman -S zellij
 zellij
@@ -305,17 +278,220 @@ cd ~/.config/tmux
 cd ~/.config/qtile/
 cd ~/.config/qtile
 cd qtile
-pwd
 cd tmux
-btop
 nu
 tmux new -t OnetoTwos
 tmux
 tmux new -t OnetoTwoandthreefour
 tmux new -t OnetoTwo
 sudo pacman -S lazygit
-cd archqtiledotfiles
 cl
+git status
+tmux new -t One
+ps aux | grep yes
+kill -9 25409
+sudo pacman -S adw-gtk-theme
+sudo pacman -S nwg-look
+sudo pacman -S matugen
+sudo pacman -S imagemagick
+cd .config/
+cd bin/
+poweroff
+chmod +x .
+chmod +x *
+chmod -x .
+sudo chmod +x .
+cd .config/bin
+vnstat -i wlan0
+tmux ls
+pwd
+ps
+n wallpaper_selector.sh
+sudo pacman -S mako
+yay -S swayosd
+ps aux | grep mpd
+systemctl restart mpd
+mkdir -p /home/karan/.mpd/playlists
+systemctl status mpd
+sudo systemctl restart mpd.service
+cd ~/Music/
+sudo pacman -S grim
+notify-send "Test Notification" "This is a message from Dunstiqj"
+cmatrix -m
+notify-send Hello
+notify-send 'Hello from Mako!'
+notify-send "Hello $USER"
+nvim .bash_history
+hyprctl monitors
+cd .local/
+cd share/applications/
+which brave
+cd Backup/
+git clone --depth 1 https://github.com/raman164/dots-hypr.git
+eza -lTag --level=4 --icons=always
+cd waybar/
+cd ~/.config/waybar/
+./theme-switcher
+sudo pacman -S wofi
+sudo pacman -Ss spotify
+sudo pacman -S swaync
+chmod +x ~/.config/hypr/scripts/wofi-preview.sh
+sh ~/.config/hypr/scripts/wofi-preview.sh
+stat ~/.config/hypr/scripts/wofi-preview.sh
+swaync &
+curl -s 'https://wttr.in/Richmond+Hill?$0' | grep -vE '^Weather' printf "\n"
+curl -s 'https://wttr.in/Coimbatore?$0' | grep -vE '^Weather'
+curl -s 'https://wttr.in/Chennai?$0' | grep -vE '^Weather'
+curl -s 'https://wttr.in/Perambalur?$0' | grep -vE '^Weather'
+ps aux | grep swaync
+notify-send -i ~/.cache/thumbnails/wal_selector/somewallpaper.jpg "Wallpaper Preview" "Test"
+cd ~/.config/hypr/scripts/
+./open-apps.sh
+hyprctl clients | grep "class:"
+btop
+ls ~/.tmux/plugins
+cd ~/.tmux/plugins
+echo "# archhyprdotfiles" > README.md
+git init git add README.md git commit -m "first commit" git branch -M main git remote add origin git@github.com:prabakaranrajaa/archhyprdotfiles.git git push -u origin main
+stow alacritty
+stow btop
+stow dunst
+stow fastfetch
+stow gtk-3.0
+stow gtk-4.0
+stow matugen
+stow nvim
+stow picom
+stow qtile
+stow qutebrowser
+stow rmpc
+stow rofi
+stow swayosd
+stow tmux
+stow waybar
+stow wlogout
+stow cava
+stow kitty
+stow tofi
+ps aux | grep mako
+ps aux | grep dunst
+stow mako
+echo $XDG_CACHE_HOME
+echo $XDG_CONFIG_HOME/
+echo $HOME
+echo $XDG_MUSIC_DIR
+mkdir -p ~/.config/mpd mkdir -p ~/.cache/mpd mkdir -p ~/Music/playlists
+mkdir -p /home/karan/.cache/mpd
+systemctl --user restart mpd
+systemctl --user status mpd
+cava
+sudo pacman -Suy
+git clone git@github.com:prabakaranrajaa/archhyprdotfiles.git
+cd archhyprdotfiles/
+mpc stop
+mpc play
+ls -l /home/karan/.cache/mpd/db
+export MPD_HOST=127.0.0.1 export MPD_PORT=6601
+mpc update
+mpc stats
+rmpc play
+rmpc stop
+rmpc
+cd /etc
+bat ./zsh/zprofile
+bat ./profile
+cd ./profile.d/
+lta
+lazygit
+echo $XDG_
+sudo pacman -Ss vivaldi
+sudo pacman -S vivaldi
+cd .config
+lt | grep gtk
+lta | grep gtk
+xfsettingsd --replace &
+sudo pacman -S xfce4-settings
+xfsettingsd &
+pkill xfsettingsd; xfsettingsd & pkill Thunar; thunar &
+pkill xfsettingsd; xfsettingsd &
+pkill thunar
+pkill xfsettingsd; xfsettingsd & pkill Thunar; thunar & hyprctl reload
+hyprctl clients | grep -i class
+hyprctl reload
+hyprctl clients
+hyprctl version
+hyprctl keyword monitor HDMI-A-1,1360x768@60.01500,0x0,1,transform,1
+hyprctl keyword monitor HDMI-A-1,1360x768@60.01500,0x0,1,transform,2
+hyprctl keyword monitor HDMI-A-1,1360x768@60,0x0,1,transform,1
+tmux new -s One
+rm -rfv ~/.local/state
+rm -rfv ~/.cache/nvim/
+rm -rfv ~/.local/share/nvim
+git clone --depth=1 https://github.com/LazyVim/starter ~/.config/nvim
+rm -rfv ~/.config/nvim/.git
+touch ~/.config/nvim/lua/plugins/colorscheme.lua
+mkdir -p ~/.config/yazi/
+touch ~/.config/yazi/yazi.toml
+n ~/.config/yazi/yazi.toml
+y
+cd archqtiledotfiles
+spf
+sudo pacman -R xfce4-settings
+lxappearance
+yt
+pactl list short sinks
+sudo pacman -S pavucontrol
+pavucontrol
+pactl set-default-sink alsa_output.pci-0000_00_1b.0.analog-stereo
+pactl set-default-sink alsa_output.pci-0000_00_03.0.hdmi-stereo
+sudo pacman -S flatpak
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+lsblk -f
+sudo pacman -S ntfs-3g
+sudo mkdir /mnt/softwares
+sudo mount -t ntfs-3g UUID=E6465C70465C4389 /mnt/softwares
+ls /mnt/softwares
+sudo umount /mnt/softwares
+ln -s /mnt/softwares ~/Softwares
+sudo nano /etc/fstab
+id -u id -g
+sudo mount -a
+touch prabakaran.txt
+touch prabakaran1.txt
+cd ~/Softwares/
+touch prabakaran2.txt
+lt
+n prabakaran2.txt
+pacman -Q
+pacman -Qe
+pacman -Qe > install.txt
+cat install.txt
+ls -ah
 cd
-: 1762913113:0;cd archqtiledotfiles
-: 1762913121:0;git status
+alias ls
+unalias ls
+cd /
+ls -a
+ls -alh
+ls -alh /
+ls
+file archhyprdotfiles/
+file install.txt
+file *
+type pacman
+type -a pacman
+which pacman
+which python3
+type -a python3
+type -a rm
+echo $PATH
+echo $PATH | tr : \n
+echo $PATH | tr : '\n'
+echo $USER
+echo $MACHTYPE
+echo $SHELL
+echo $HOST
+echo $MAIL
+whoami
+uname -a
+: 1766592194:0;cd Backup/archhyprlanddotfiles/

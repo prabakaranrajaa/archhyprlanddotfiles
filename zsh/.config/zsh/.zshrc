@@ -2,6 +2,10 @@
 # add this line --> export ZDOTDIR="$HOME/.config/zsh"   
 # main zsh settings. env in ~/.zprofile
 
+#for mpd play music
+export MPD_HOST=127.0.0.1 
+export MPD_PORT=6601
+
 # EARLY INIT (ALLOWED TO PRINT)
 # command-not-found (Arch / pkgfile)
 if [[ -f /usr/share/doc/pkgfile/command-not-found.zsh ]]; then
